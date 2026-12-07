@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NetPulse{% endblock %}</title>
+  <style>
+    :root { --navy:#17243b; --blue:#315f9b; --pale:#eef3f8; --line:#d8e1eb; --text:#1d2939; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--pale); color:var(--text); font-family:'Segoe UI',sans-serif; }
+    header { background:var(--navy); color:#fff; }
+    .nav { max-width:1180px; height:64px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+    .nav a { color:#fff; text-decoration:none; }
+    .nav-links { display:flex; gap:18px; font-size:14px; }
+    main { max-width:1180px; margin:auto; padding:28px 24px 48px; }
+    .eyebrow { color:#61758e; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    h1,h2 { margin:4px 0 18px; color:var(--navy); }
+    .summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:6px; padding:18px; }
+    .card p { margin:0; color:#61758e; font-size:13px; }
+    .card strong { display:block; margin-top:8px; color:var(--navy); font-size:32px; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+    .panel-heading { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line); }
+    .button { display:inline-block; border:0; border-radius:4px; background:var(--blue); color:#fff; padding:9px 12px; text-decoration:none; font-weight:700; font-size:13px; }
+    .filters { display:grid; grid-template-columns:minmax(220px,1fr) 160px 160px auto; gap:10px; padding:14px 18px; background:#f7f9fc; border-bottom:1px solid var(--line); }
+    .filters input,.filters select { width:100%; height:38px; border:1px solid #becbe0; border-radius:4px; padding:0 9px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:12px 14px; text-align:left; border-bottom:1px solid #edf1f6; font-size:13px; }
+    th { background:#f7f9fc; color:#61758e; text-transform:uppercase; font-size:11px; }
+    .status { display:inline-block; min-width:68px; padding:5px 8px; border-radius:999px; text-align:center; font-size:11px; font-weight:700; }
+    .status-online { color:#17633a; background:#dcefe5; }
+    .status-offline { color:#98452f; background:#f3dfd7; }
+    .empty { padding:38px 18px; text-align:center; color:#61758e; }
+    @media(max-width:760px) { .summary-grid { grid-template-columns:1fr 1fr; } .filters { grid-template-columns:1fr; } .nav-links { gap:8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="{% url 'dashboard' %}"><strong>NetPulse</strong></a>
+      <div class="nav-links"><a href="{% url 'dashboard' %}">Overview</a><a href="{% url 'device_list' %}">Devices</a><a href="{% url 'admin:index' %}">Admin</a></div>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

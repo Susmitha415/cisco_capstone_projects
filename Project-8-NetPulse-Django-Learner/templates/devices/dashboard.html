@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}NetPulse Overview{% endblock %}
+{% block content %}
+  <p class="eyebrow">Operations overview</p>
+  <h1>NetPulse Dashboard</h1>
+  <section class="summary-grid" aria-label="Device summary">
+    <article class="card"><p>Total Devices</p><strong>{{ total_devices }}</strong></article>
+    <article class="card"><p>Online Devices</p><strong>{{ online_devices }}</strong></article>
+    <article class="card"><p>Offline Devices</p><strong>{{ offline_devices }}</strong></article>
+    <article class="card"><p>Locations</p><strong>{{ location_count }}</strong></article>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">Network inventory</p><h2>Devices</h2></div><a class="button" href="{% url 'admin:devices_device_add' %}">Add Device</a></div>
+    <div class="empty">Open the inventory or use Django Admin to register devices.</div>
+  </section>
+{% endblock %}

@@ -1,0 +1,8 @@
+Found 6 test(s).
+System check identified no issues (0 silenced).
+Created: 15
+Existing: 0
+Current total: 16
+Created: 0
+Existing: 15
+Current total: 16

@@ -1,0 +1,5 @@
+Create: added DEMO-DELETE
+Read: DEMO-DELETE / online
+Update: DEMO-DELETE changed to offline
+Delete: removed DEMO-DELETE
+CRUD demonstration complete; no public DELETE endpoint was added.

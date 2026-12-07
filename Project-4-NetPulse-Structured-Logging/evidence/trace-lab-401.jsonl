@@ -1,0 +1,6 @@
+{"device_id":"RTR-401","event":"device_registration_requested","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.635820Z"}
+{"device_id":"RTR-401","event":"device_registered","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.642241Z"}
+{"method":"POST","path_template":"/devices","status_code":201,"duration_ms":31.287,"event":"request_completed","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.657118Z"}
+{"device_id":"RTR-401","status":"offline","event":"device_status_changed","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.669900Z"}
+{"device_id":"RTR-401","event":"offline_alert_created","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.671128Z"}
+{"method":"PATCH","path_template":"/devices/{device_id}/status","status_code":200,"duration_ms":20.78,"event":"request_completed","request_id":"lab-trace-401","level":"info","timestamp":"2026-12-07T08:06:57.686521Z"}

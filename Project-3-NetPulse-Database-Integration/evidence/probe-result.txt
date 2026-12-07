@@ -1,0 +1,3 @@
+Probe: {"device_id":"RTR-101","reachable":true,"simulated":true}
+Status: {"device_id":"RTR-101","name":"Branch Router","device_type":"router","ip_address":"192.168.10.1","status":"offline"}
+Alerts: [{"device_id":"RTR-101","message":"Device RTR-101 went offline.","timestamp":"2026-12-07T07:49:14.505626"}]

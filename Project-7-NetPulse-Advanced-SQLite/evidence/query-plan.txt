@@ -1,0 +1,10 @@
+device_type_status:
+(6, 0, 0, 'SCAN devices')
+(8, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+alert_join:
+(8, 0, 0, 'SCAN d USING INDEX sqlite_autoindex_devices_1')
+(19, 0, 0, 'SEARCH a USING AUTOMATIC COVERING INDEX (device_id=?) LEFT-JOIN')
+repeated_alerts:
+(7, 0, 0, 'SCAN a')
+(9, 0, 0, 'SEARCH d USING COVERING INDEX sqlite_autoindex_devices_1 (device_id=?)')
+(13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
