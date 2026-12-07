@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Northstar People{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+  {% if request.user.is_authenticated %}
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'employee_list' %}"><span class="brand-mark">N</span><span>Northstar<span class="brand-sub">PEOPLE OPERATIONS</span></span></a>
+    <div class="sidebar-section">WORKSPACE</div>
+    <a class="nav-link active" href="{% url 'employee_list' %}"><span class="nav-icon">▦</span>Employees</a>
+    <div class="sidebar-bottom">
+      <div class="user-chip"><span class="avatar">{{ request.user.username|slice:':1'|upper }}</span><span class="user-copy"><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>Signed in</small></span></div>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-button" type="submit">Sign out</button></form>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="main-content {% if not request.user.is_authenticated %}public-content{% endif %}">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

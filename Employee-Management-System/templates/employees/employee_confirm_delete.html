@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Remove employee | Northstar People{% endblock %}
+{% block content %}
+<section class="confirm-card"><p class="eyebrow">PEOPLE / DIRECTORY</p><h1>Remove employee?</h1><p>This will permanently remove <strong>{{ employee.full_name }}</strong> ({{ employee.employee_id }}).</p><form method="post">{% csrf_token %}<a class="button secondary" href="{% url 'employee_list' %}">Cancel</a><button class="button danger" type="submit">Remove employee</button></form></section>
+{% endblock %}

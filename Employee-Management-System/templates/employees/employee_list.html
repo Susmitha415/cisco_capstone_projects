@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Employees | Northstar People{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div><p class="eyebrow">PEOPLE / DIRECTORY</p><h1>Employees</h1><p class="page-subtitle">Manage your organization's people and their details.</p></div>
+  <a class="button primary" href="{% url 'employee_create' %}"><span aria-hidden="true">+</span> Add employee</a>
+</header>
+<section class="metrics" aria-label="Employee totals">
+  <article class="metric-card"><span class="metric-label">TOTAL EMPLOYEES</span><strong>{{ total_count }}</strong><span class="metric-foot">Across all departments</span></article>
+  <article class="metric-card"><span class="metric-label">ACTIVE</span><strong>{{ active_count }}</strong><span class="metric-foot"><i class="status-dot active-dot"></i> Currently employed</span></article>
+  <article class="metric-card"><span class="metric-label">INACTIVE</span><strong>{{ inactive_count }}</strong><span class="metric-foot">Not currently active</span></article>
+</section>
+<section class="directory-panel">
+  <div class="panel-title"><div><h2>Employee directory</h2><p>Search and view employee records.</p></div><span class="count-pill">{{ employees|length }} shown</span></div>
+  <form method="get" class="filters" role="search">
+    <label class="search-field"><span class="sr-only">Search employees</span><span class="search-icon" aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search name, ID, or email"></label>
+    <label><span class="sr-only">Department</span><select name="department"><option value="">All departments</option>{% for item in departments %}<option value="{{ item }}" {% if selected_department == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <label><span class="sr-only">Employment status</span><select name="status"><option value="">All statuses</option><option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option></select></label>
+    <button class="button secondary" type="submit">Apply</button>
+    {% if query or selected_department or selected_status %}<a class="clear-link" href="{% url 'employee_list' %}">Clear</a>{% endif %}
+  </form>
+  {% if employees %}
+  <div class="table-scroll"><table class="employee-table"><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>ROLE</th><th>EMAIL</th><th>HIRE DATE</th><th>STATUS</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+  {% for employee in employees %}<tr><td><div class="employee-cell"><span class="avatar row-avatar">{{ employee.full_name|slice:':1'|upper }}</span><span><strong>{{ employee.full_name }}</strong><small>{{ employee.employee_id }}</small></span></div></td><td>{{ employee.department }}</td><td>{{ employee.job_title }}</td><td><a class="email-link" href="mailto:{{ employee.email }}">{{ employee.email }}</a></td><td>{{ employee.hire_date|date:'M j, Y' }}</td><td><span class="status-pill {% if employee.is_active %}is-active{% else %}is-inactive{% endif %}">{{ employee.is_active|yesno:'Active,Inactive' }}</span></td><td><a class="row-action" href="{% url 'employee_update' employee.pk %}" aria-label="Edit {{ employee.full_name }}">Edit</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><span class="empty-icon">⌕</span><h3>No employees found</h3><p>Try changing your search or filters.</p></div>{% endif %}
+</section>
+{% endblock %}
